@@ -27,7 +27,6 @@ by **[0xiconic](https://github.com/0x1conic)** · v2.0.0 · MIT
 - [Settings](#settings)
 - [Troubleshooting](#troubleshooting)
 - [Project layout](#project-layout)
-- [Compared to crawl_hound](#compared-to-crawl_hound)
 - [Scope and legal](#scope-and-legal)
 
 ---
@@ -488,23 +487,6 @@ service-worker restart, and the factual claims in this README.
 `popup.js`, `popup.html`, `test-page.html`, `verify-jszip.html`,
 `create-icons.sh`, `FIXED.txt`, `SUMMARY.txt` and a root `jszip.min.js`. Nothing
 references them and the builder does not ship them, so they are safe to delete.)*
-
----
-
-## Compared to crawl_hound
-
-[crawl_hound](https://github.com/w3rew0lf11/crawl_hound) is a Python BFS crawler.
-It does not execute JavaScript, so it cannot see chunks loaded on interaction,
-runtime API calls, or anything behind a login without replayed cookies.
-
-EveryJS runs *inside* the browser session, so authenticated state, SPA routes and
-dynamically-loaded code come for free. It ports crawl_hound's best ideas — the
-webpack `{id:hash}` chunk-map prediction and the endpoint regex family — and adds
-secret detection, runtime capture, source-map recovery and a UI.
-
-The two complement each other: crawl_hound sweeps breadth without a browser,
-EveryJS goes deep through one authenticated session. crawl_hound's
-`js_endpoints.txt` and EveryJS's `endpoints.txt` concatenate cleanly.
 
 ---
 

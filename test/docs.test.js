@@ -37,7 +37,7 @@ const NOT_REPO_PATHS = new Set([
   'endpoints.txt', 'endpoints_interesting.txt', 'api_calls.txt', 'params.txt',
   'secrets.csv', 'chunks_predicted.txt', 'dom_sinks.txt', 'pages.txt',
   'js_files.txt', 'interesting.txt', 'report.json', '_manifest.txt',
-  'README.txt', 'LICENSE.txt', 'js_endpoints.txt', 'results.json',
+  'README.txt', 'LICENSE.txt', 'results.json',
   'package.json', 'settings.json'
 ]);
 
