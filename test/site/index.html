@@ -1,0 +1,22 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>EveryJS Test - Home</title></head>
+<body style="font-family:system-ui;background:#0b1020;color:#dce6f5;padding:40px">
+<h1>EveryJS test target &mdash; page 1 / 3 (home)</h1>
+<p id="s">loading...</p>
+<script src="/static/app.js"></script>
+<script>
+  // Inline config block with planted credentials.
+  window.APP_CONFIG = {
+    apiKey: "AIzaSyD1a2B3c4D5e6F7g8H9i0J1k2L3m4N5o6P",
+    databaseURL: "https://everyjs-demo-default-rtdb.firebaseio.com",
+    cacheUrl: "redis://:Rd8kTp2wQz6yNv@cache-prod.internal:6379/0",
+    internalHost: "billing-svc.internal"
+  };
+  fetch("/api/v1/session/me").catch(function(){});
+  fetch("/api/v2/feature-flags?env=prod&debug=1").catch(function(){});
+  var x = new XMLHttpRequest(); x.open("POST", "/api/v1/telemetry"); try{x.send("{}");}catch(e){}
+  // Script injected imperatively - the DOM-only scanner in v1 missed these.
+  var s = document.createElement("script"); s.src = "/static/injected.js";
+  document.head.appendChild(s);
+  setTimeout(function(){ location.href = "/dashboard.html"; }, 3000);
+</script>
+</body></html>

@@ -1,0 +1,10 @@
+<!-- EveryJS icon, 16px optimised: bolder eyes, no muzzle (it vanishes anyway). Author: 0xiconic. MIT. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs><linearGradient id="ac" x1="20" y1="8" x2="108" y2="120" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#8CFFC2"/><stop offset=".5" stop-color="#2BE7D6"/><stop offset="1" stop-color="#45AEFF"/>
+  </linearGradient></defs>
+  <rect width="128" height="128" rx="24" fill="#070C18"/>
+  <path d="M20 6 L53 32 L75 32 L108 6 L104 54 L91 96 L64 122 L37 96 L24 54 Z" fill="url(#ac)"/>
+  <path d="M35 48 L59 60 L59 76 L35 64 Z" fill="#070C18"/>
+  <path d="M93 48 L69 60 L69 76 L93 64 Z" fill="#070C18"/>
+</svg>

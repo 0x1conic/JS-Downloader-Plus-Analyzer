@@ -1,0 +1,1 @@
+{"version":3,"sources":["src/secret-original.js"],"sourcesContent":["// recovered original source\nconst INTERNAL_API = \"https://internal-api.everyjs-demo.test/v1\";\nexport function adminOnly(){ return fetch(INTERNAL_API + \"/superuser\"); }\n"],"mappings":""}

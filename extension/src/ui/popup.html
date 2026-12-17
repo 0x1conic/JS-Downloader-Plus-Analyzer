@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>EveryJS</title>
+<link rel="stylesheet" href="ui.css">
+</head>
+<body class="popup">
+  <div class="p-head">
+    <img src="../../icons/icon-48.png" alt="">
+    <div style="flex:1;min-width:0">
+      <div class="p-title">EveryJS</div>
+      <div class="p-sub">js recon &middot; by 0xiconic</div>
+    </div>
+    <label class="sw" title="Capture on/off">
+      <input type="checkbox" id="capture"><span></span>
+    </label>
+  </div>
+
+  <div class="p-scope">
+    <div style="min-width:0">
+      <div class="lbl">Target scope</div>
+      <div class="val" id="scope">&mdash;</div>
+    </div>
+    <span class="chip" id="mode">domain</span>
+  </div>
+
+  <div class="grid">
+    <div class="cell"><div class="n ac" id="n-files">0</div><div class="l">JS files</div></div>
+    <div class="cell"><div class="n" id="n-endpoints">0</div><div class="l">Endpoints</div></div>
+    <div class="cell"><div class="n" id="n-secrets">0</div><div class="l">Secrets</div></div>
+    <div class="cell"><div class="n" id="n-api">0</div><div class="l">API calls</div></div>
+    <div class="cell"><div class="n" id="n-pages">0</div><div class="l">Pages</div></div>
+    <div class="cell"><div class="n" id="n-size">0</div><div class="l">Size</div></div>
+  </div>
+
+  <div class="p-body">
+    <div class="alert" id="alert" hidden>
+      <span>&#9888;</span>
+      <div><b id="alert-n">0</b> high-impact secret(s) found. Open the dashboard to review.</div>
+    </div>
+
+    <button class="btn primary block" id="export">&#8595;&nbsp; Download ZIP (JS + report)</button>
+    <div class="p-row">
+      <button class="btn" id="dash">Dashboard</button>
+      <button class="btn" id="rescan">Rescan page</button>
+    </div>
+    <div class="p-row">
+      <button class="btn sm" id="fetch">Fetch pending</button>
+      <button class="btn sm danger" id="clear">Clear scope</button>
+    </div>
+  </div>
+
+  <div class="p-status" id="status"></div>
+
+  <div class="p-foot">
+    <span id="pending">idle</span>
+    <span>v2.0.0</span>
+  </div>
+
+  <script src="../polyfill.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

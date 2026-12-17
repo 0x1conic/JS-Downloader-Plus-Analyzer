@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EveryJS Dashboard</title>
+<link rel="icon" href="../../icons/icon-32.png">
+<link rel="stylesheet" href="ui.css">
+</head>
+<body class="dash">
+
+  <header class="d-head">
+    <img src="../../icons/icon-48.png" alt="">
+    <div class="d-brand">EveryJS<small>js recon &middot; by 0xiconic</small></div>
+    <select class="inp" id="scopeSel" title="Captured target"></select>
+    <span class="chip ac" id="capState">capture on</span>
+    <div class="spacer"></div>
+    <button class="btn sm" id="btnRefresh">Refresh</button>
+    <button class="btn sm" id="btnProbe" title="Actively fetch predicted webpack chunks">Probe chunks</button>
+    <button class="btn sm" id="btnReanalyze">Re-analyze</button>
+    <button class="btn primary sm" id="btnExport">&#8595; Export ZIP</button>
+  </header>
+
+  <div class="d-main">
+    <nav class="d-nav" id="nav">
+      <div class="grp">Capture</div>
+      <a data-view="overview" class="on">Overview</a>
+      <a data-view="files">JS files <span class="ct" id="c-files">0</span></a>
+      <a data-view="pages">Pages <span class="ct" id="c-pages">0</span></a>
+      <div class="grp">Attack surface</div>
+      <a data-view="endpoints">Endpoints <span class="ct" id="c-endpoints">0</span></a>
+      <a data-view="api">API calls <span class="ct" id="c-api">0</span></a>
+      <a data-view="params">Parameters <span class="ct" id="c-params">0</span></a>
+      <a data-view="chunks">Lazy chunks <span class="ct" id="c-chunks">0</span></a>
+      <div class="grp">Findings</div>
+      <a data-view="secrets">Secrets <span class="ct" id="c-secrets">0</span></a>
+      <a data-view="interesting">Interesting <span class="ct" id="c-interesting">0</span></a>
+      <a data-view="sinks">DOM sinks <span class="ct" id="c-sinks">0</span></a>
+      <div class="grp">Config</div>
+      <a data-view="settings">Settings</a>
+      <a data-view="about">About</a>
+    </nav>
+
+    <main class="d-body" id="body"></main>
+  </div>
+
+  <footer class="d-foot">
+    <span id="footLeft">ready</span>
+    <span>EveryJS v2.0.0 &mdash; 0xiconic</span>
+  </footer>
+
+  <script src="../polyfill.js"></script>
+  <script src="../lib/jszip.min.js"></script>
+  <script src="../core/patterns.js"></script>
+  <script src="../core/analyzer.js"></script>
+  <script src="../core/store.js"></script>
+  <script src="../core/exporter.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

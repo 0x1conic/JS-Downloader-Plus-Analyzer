@@ -1,0 +1,13 @@
+# Build output - produced by `node tools/build.js`, published via Releases
+extension/dist/
+
+# macOS archive cruft
+__MACOSX/
+.DS_Store
+._*
+
+# Editor / OS
+*.swp
+*~
+.idea/
+.vscode/

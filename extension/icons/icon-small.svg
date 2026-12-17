@@ -1,0 +1,11 @@
+<!-- EveryJS icon, 32px optimised. Author: 0xiconic. MIT. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs><linearGradient id="ac" x1="24" y1="10" x2="104" y2="118" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#7BFFB8"/><stop offset=".5" stop-color="#2BE7D6"/><stop offset="1" stop-color="#3AA6FF"/>
+  </linearGradient></defs>
+  <rect width="128" height="128" rx="26" fill="#070C18"/>
+  <path d="M24 9 L54 32 L74 32 L104 9 L101 53 L89 94 L64 118 L39 94 L27 53 Z" fill="url(#ac)"/>
+  <path d="M40 50 L60 60 L60 71 L40 61 Z" fill="#070C18"/>
+  <path d="M88 50 L68 60 L68 71 L88 61 Z" fill="#070C18"/>
+  <path d="M55 85 L73 85 L64 97 Z" fill="#070C18"/>
+</svg>

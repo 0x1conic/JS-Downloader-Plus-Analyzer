@@ -1,0 +1,17 @@
+<!-- EveryJS icon - the recon hound. Author: 0xiconic. MIT. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#101A30"/><stop offset="1" stop-color="#060A14"/>
+    </linearGradient>
+    <linearGradient id="ac" x1="26" y1="11" x2="102" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7BFFB8"/><stop offset=".5" stop-color="#2BE7D6"/><stop offset="1" stop-color="#3AA6FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="27" fill="url(#bg)"/>
+  <rect x="1" y="1" width="126" height="126" rx="26.5" fill="none" stroke="#2BE7D6" stroke-opacity=".28" stroke-width="2"/>
+  <path d="M27 11 L55 33 L73 33 L101 11 L98 53 L87 93 L64 116 L41 93 L30 53 Z" fill="url(#ac)"/>
+  <path d="M43 52 L61 60 L61 69 L43 61 Z" fill="#060A14"/>
+  <path d="M85 52 L67 60 L67 69 L85 61 Z" fill="#060A14"/>
+  <path d="M56 84 L72 84 L64 95 Z" fill="#060A14"/>
+</svg>

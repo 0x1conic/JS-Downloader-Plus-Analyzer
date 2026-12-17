@@ -1,0 +1,110 @@
+╔══════════════════════════════════════════════════════════════════╗
+║         JS DOWNLOADER - BROWSER EXTENSION CREATED ✓              ║
+╚══════════════════════════════════════════════════════════════════╝
+
+📦 EXTENSION LOCATION:
+   (this folder)  -  EveryJS v2.0.0 by 0xiconic  -  MIT
+
+   NOTE: this file describes version 1 and is superseded.
+   The current build is EveryJS v2 - see README.md in the parent folder.
+
+🎯 WHAT IT DOES:
+   • Downloads ALL JavaScript files from any webpage
+   • Packages everything into a SINGLE ZIP file
+   • NO multiple save prompts - just ONE download
+   • Perfect for bug bounty recon
+
+✨ FEATURES:
+   ✓ Single ZIP download (no spam prompts)
+   ✓ Captures inline <script> content
+   ✓ Detects webpack chunks & dynamic imports
+   ✓ Network-loaded scripts via Performance API
+   ✓ Progress tracking & logging
+   ✓ Right-click context menu
+   ✓ Beautiful gradient UI
+   ✓ README included in ZIP with file mappings
+
+📋 FILES INCLUDED:
+   ├── manifest.json        (Extension config)
+   ├── popup.html          (UI)
+   ├── popup.js            (Popup logic)
+   ├── content.js          (Page scanning)
+   ├── background.js       (Background worker)
+   ├── jszip.min.js        (ZIP library - bundled)
+   ├── icons/              (Extension icons)
+   ├── test-page.html      (Test the extension)
+   (v2 docs moved: ../README.md covers everything)
+   └── SUMMARY.txt         (This file)
+
+🚀 QUICK START:
+
+   CHROME/BRAVE/EDGE:
+   1. Go to: chrome://extensions/
+   2. Enable "Developer mode"
+   3. Click "Load unpacked"
+   4. Select: everyjs/extension/
+   5. Done!
+
+   FIREFOX:
+   1. Go to: about:debugging#/runtime/this-firefox
+   2. Click "Load Temporary Add-on"
+   3. Select: everyjs/extension/manifest.json
+   4. Done!
+
+🧪 TEST IT:
+   1. Open: everyjs/extension/test-page.html
+   2. Click the extension icon
+   3. Should show "4+ scripts found"
+   4. Click "Download All JS Files"
+   5. Verify ZIP contains jQuery, Lodash, inline scripts
+
+💡 USAGE:
+   1. Navigate to target website (e.g., spairliners.com)
+   2. Click extension icon in toolbar
+   3. Click "Download All JS Files" button
+   4. Wait for progress to complete
+   5. Save ZIP file (single prompt!)
+   6. Extract and analyze offline
+
+📊 OUTPUT FORMAT:
+   domain_com_js_files_2026-06-10T19-30-45.zip
+   ├── _README.txt                  # Summary & URL mappings
+   ├── inline-1.js                  # Inline scripts
+   ├── inline-2.js
+   ├── static_js_main.chunk.js      # External scripts
+   └── cdn_jsdelivr_npm_react.js
+
+🔍 BUG BOUNTY WORKFLOWS:
+
+   After downloading:
+   
+   # Find API endpoints
+   grep -rh "api\." . | grep -oE "https?://[^\s\"]+" | sort -u
+   
+   # Hunt for secrets
+   grep -rh "api[_-]key\|token\|secret\|password" .
+   
+   # Find cloud resources
+   grep -rh "amazonaws\|googleapis\|azure" .
+   
+   # Extract URLs for nuclei
+   unzip -p *.zip _README.txt | grep "-> http" | awk '{print $NF}' > js-urls.txt
+   nuclei -l js-urls.txt
+
+🎁 BONUS: Right-click anywhere → "Download All JavaScript Files"
+
+📚 DOCS:
+   • Full guide: ../README.md  (install + usage + troubleshooting)
+
+⚡ SIZE: 172KB (lightweight!)
+
+🎯 COMPATIBLE:
+   ✓ Chrome / Chromium
+   ✓ Brave
+   ✓ Microsoft Edge
+   ✓ Firefox
+   ✓ Any Chromium-based browser
+
+═══════════════════════════════════════════════════════════════════
+
+Happy Hunting! 🎯

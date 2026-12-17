@@ -1,0 +1,77 @@
+{
+  "manifest_version": 3,
+  "name": "EveryJS - JS Downloader & Recon",
+  "short_name": "EveryJS",
+  "version": "2.0.0",
+  "author": "0xiconic",
+  "description": "Capture every JavaScript file across every page you visit, then auto-extract endpoints, API calls, secrets and parameters. Built for bug bounty recon.",
+  "homepage_url": "https://github.com/0x1conic",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "everyjs@0xiconic",
+      "strict_min_version": "128.0"
+    }
+  },
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "webRequest",
+    "tabs",
+    "contextMenus",
+    "downloads",
+    "scripting",
+    "activeTab"
+  ],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "background": {
+    "scripts": [
+      "src/polyfill.js",
+      "src/core/patterns.js",
+      "src/core/analyzer.js",
+      "src/core/store.js",
+      "src/background/sw.js"
+    ]
+  },
+  "action": {
+    "default_popup": "src/ui/popup.html",
+    "default_title": "EveryJS - JS recon",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png",
+    "128": "icons/icon-128.png"
+  },
+  "options_ui": {
+    "page": "src/ui/dashboard.html?view=settings",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["src/polyfill.js", "src/content/collector.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["src/content/hook.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["src/content/hook.js"],
+      "matches": ["http://*/*", "https://*/*"]
+    }
+  ]
+}
